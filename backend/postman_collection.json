@@ -1,0 +1,252 @@
+{
+  "info": {
+    "_postman_id": "895f3a09-df6c-482d-88b9-e1e4a1efd5c0",
+    "name": "Vehicle Maintenance Scheduler Microservice",
+    "description": "Postman Collection for testing the authentication, evaluation data, and the vehicle maintenance scheduler API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "External API Services",
+      "item": [
+        {
+          "name": "Authenticate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": \"{{CLIENT_ID}}\",\n  \"clientSecret\": \"{{CLIENT_SECRET}}\",\n  \"accessCode\": \"{{ACCESS_CODE}}\",\n  \"email\": \"{{EMAIL}}\",\n  \"name\": \"{{NAME}}\",\n  \"rollNumber\": \"{{ROLL_NUMBER}}\"\n}"
+            },
+            "url": {
+              "raw": "{{API_BASE_URL}}/auth",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            },
+            "description": "Authenticates using client credentials and returns a Bearer Token."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Depots",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{BEARER_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/depots",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "depots"
+              ]
+            },
+            "description": "Fetches the list of depots from the protected evaluation API."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{BEARER_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{API_BASE_URL}}/vehicles",
+              "host": [
+                "{{API_BASE_URL}}"
+              ],
+              "path": [
+                "vehicles"
+              ]
+            },
+            "description": "Fetches the list of vehicles (tasks) from the protected evaluation API."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Local Scheduler API",
+      "item": [
+        {
+          "name": "Get Schedule",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LOCAL_BASE_URL}}/schedule",
+              "host": [
+                "{{LOCAL_BASE_URL}}"
+              ],
+              "path": [
+                "schedule"
+              ]
+            },
+            "description": "Triggers the maintenance scheduler algorithm to find the best depot and optimal set of tasks using the 0/1 Knapsack algorithm."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Local Priority Notifications API",
+      "item": [
+        {
+          "name": "Get Priority Notifications (Default)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LOCAL_BASE_URL}}/priority-notifications",
+              "host": [
+                "{{LOCAL_BASE_URL}}"
+              ],
+              "path": [
+                "priority-notifications"
+              ]
+            },
+            "description": "Retrieves the top 10 prioritized campus notifications sorted by their final score."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Priority Notifications with Configurable Limit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LOCAL_BASE_URL}}/priority-notifications?limit=5",
+              "host": [
+                "{{LOCAL_BASE_URL}}"
+              ],
+              "path": [
+                "priority-notifications"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Retrieves the top 5 prioritized campus notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Priority Notifications (Invalid Limit Error)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{LOCAL_BASE_URL}}/priority-notifications?limit=-3",
+              "host": [
+                "{{LOCAL_BASE_URL}}"
+              ],
+              "path": [
+                "priority-notifications"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "-3"
+                }
+              ]
+            },
+            "description": "Returns a 400 Bad Request error due to invalid negative limit query parameter."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_BASE_URL",
+      "value": "https://api-eval-vehicle.mock.com",
+      "type": "string"
+    },
+    {
+      "key": "LOCAL_BASE_URL",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "CLIENT_ID",
+      "value": "client_id_dev",
+      "type": "string"
+    },
+    {
+      "key": "CLIENT_SECRET",
+      "value": "client_secret_dev",
+      "type": "string"
+    },
+    {
+      "key": "ACCESS_CODE",
+      "value": "access_code_dev",
+      "type": "string"
+    },
+    {
+      "key": "EMAIL",
+      "value": "student@domain.com",
+      "type": "string"
+    },
+    {
+      "key": "NAME",
+      "value": "John Doe",
+      "type": "string"
+    },
+    {
+      "key": "ROLL_NUMBER",
+      "value": "23PA1A1203",
+      "type": "string"
+    },
+    {
+      "key": "BEARER_TOKEN",
+      "value": "your_test_bearer_token_here",
+      "type": "string"
+    }
+  ]
+}

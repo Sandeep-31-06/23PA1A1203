@@ -1,0 +1,12 @@
+{
+  "name": "root-delegator",
+  "version": "1.0.0",
+  "description": "Root delegator for vehicle-maintenance-scheduler",
+  "scripts": {
+    "dev": "npm --prefix backend run dev",
+    "build": "npm --prefix backend run build",
+    "start": "npm --prefix backend run start",
+    "lint": "npm --prefix backend run lint",
+    "format": "npm --prefix backend run format"
+  }
+}
